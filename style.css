@@ -87,10 +87,17 @@ nav a {
     font-size: 30px;
 }
 
-.product-container {
+.products h3 {
+    margin-top: 50px;
+    margin-bottom: 35px;
+    font-size: 30px;
+}
+
+.best-sellers, .other-products {
     display: flex;
     justify-content: center;
     gap: 25px;
+    flex-wrap: wrap;
 }
 
 .product {
