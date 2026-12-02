@@ -33,6 +33,24 @@ var DEFAULT_PRODUCTS = [
     }
 ];
 
+var isAdminSession = localStorage.getItem("isLoggedIn") === "true" &&
+    localStorage.getItem("userRole") === "admin" &&
+    String(localStorage.getItem("userEmail") || "").toLowerCase() === "admin@gmail.com";
+
+if (!isAdminSession) {
+    window.location.replace("../sign%20in/signin.html");
+} else {
+
+    document.getElementById("adminLogoutLink").onclick = function () {
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("userRole");
+        localStorage.removeItem("userId");
+        localStorage.removeItem("userFirstName");
+        localStorage.removeItem("userLastName");
+        localStorage.removeItem("userEmail");
+        localStorage.removeItem("userPhone");
+    };
+
 var allProducts = [];
 var allUsers = [];
 
@@ -315,7 +333,7 @@ function getUserFullName(user) {
     var last = user["last-name"] || "";
     var full = (first + " " + last).trim();
     if (full) return full;
-    return user.name || "—";
+    return user.name || "-";
 }
 
 function renderUsers() {
@@ -344,9 +362,9 @@ function renderUsers() {
         html += "<tr>";
         html += "<td>#" + user.id + "</td>";
         html += "<td><strong>" + getUserFullName(user) + "</strong></td>";
-        html += "<td>" + (user.email || "—") + "</td>";
-        html += "<td>" + (user.phone || "—") + "</td>";
-        html += "<td>" + (user.address || "—") + "</td>";
+        html += "<td>" + (user.email || "-") + "</td>";
+        html += "<td>" + (user.phone || "-") + "</td>";
+        html += "<td>" + (user.address || "-") + "</td>";
         html += '<td><div class="row-actions">';
         html += '<button type="button" class="btn btn-sm btn-outline" onclick="startEditUser(\'' + user.id + '\')">Edit</button>';
         html += '<button type="button" class="btn btn-sm btn-danger" onclick="confirmDeleteUser(\'' + user.id + '\')">Delete</button>';
@@ -493,3 +511,5 @@ async function loadProducts() {
 }
 
 loadProducts();
+
+}

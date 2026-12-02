@@ -16,6 +16,22 @@ signinForm.onsubmit = async function (event) {
     submitButton.disabled = true;
     submitButton.innerText = "Signing in...";
     try {
+        if (enteredEmail.toLowerCase() === "admin@gmail.com") {
+            if (enteredPassword !== "admin123456") {
+                throw new Error("The password is incorrect.");
+            }
+
+            localStorage.removeItem("userId");
+            localStorage.setItem("userFirstName", "Admin");
+            localStorage.setItem("userLastName", "");
+            localStorage.setItem("userEmail", "admin@gmail.com");
+            localStorage.setItem("userPhone", "");
+            localStorage.setItem("userRole", "admin");
+            localStorage.setItem("isLoggedIn", "true");
+            window.location.href = "../admin/admin.html";
+            return;
+        }
+
         var user = await getUserByEmail(enteredEmail);
         if (!user) throw new Error("No account found with this email. Please sign up first.");
         if (!user.password || user.password !== enteredPassword) throw new Error("The password is incorrect.");
@@ -24,6 +40,7 @@ signinForm.onsubmit = async function (event) {
         localStorage.setItem("userLastName", user["last-name"] || "");
         localStorage.setItem("userEmail", user.email || enteredEmail);
         localStorage.setItem("userPhone", user.phone || "");
+        localStorage.removeItem("userRole");
         localStorage.removeItem("userPassword");
         localStorage.setItem("isLoggedIn", "true");
         window.location.href = "../account/account.html";

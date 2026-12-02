@@ -32,6 +32,7 @@ signupForm.onsubmit = async function (event) {
         localStorage.setItem("userLastName", user["last-name"] || lastName);
         localStorage.setItem("userEmail", user.email || email);
         localStorage.setItem("userPhone", user.phone || "");
+        localStorage.removeItem("userRole");
         localStorage.removeItem("userPassword");
         localStorage.setItem("isLoggedIn", "true");
         window.location.href = "../index.html";
