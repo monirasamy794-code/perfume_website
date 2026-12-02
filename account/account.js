@@ -436,5 +436,6 @@ renderWishlist();
 // 6. Log Out
 document.getElementById("logoutBtn").onclick = function () {
     localStorage.removeItem("isLoggedIn");
+    localStorage.removeItem("userRole");
     window.location.href = "../index.html";
 };

@@ -28,6 +28,14 @@ if (localStorage.getItem("isLoggedIn") === "true") {
     authBtns.style.display = "none";
 }
 
+var adminNavLink = document.getElementById("adminNavLink");
+if (adminNavLink) {
+    var isAdmin = localStorage.getItem("isLoggedIn") === "true" &&
+        localStorage.getItem("userRole") === "admin" &&
+        String(localStorage.getItem("userEmail") || "").toLowerCase() === "admin@gmail.com";
+    adminNavLink.hidden = !isAdmin;
+}
+
 // 4. Save shop products to the signed-in user's wishlist
 function bindWishlistButtons() {
     var wishlistButtons = document.querySelectorAll(".wishlist-add");
