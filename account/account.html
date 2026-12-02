@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - SENSORA Perfumes</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="account.css">
+</head>
+<body>
+
+    <header>
+        <h1 class="logo">SENSORA</h1>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../index.html#shop">Shop</a>
+            <a href="../index.html#about">About</a>
+            <a href="../index.html#contact">Contact</a>
+            <a href="account.html" class="active">My Account</a>
+        </nav>
+    </header>
+
+    <main class="account-page">
+        <div class="account-header">
+            <h2>My Account</h2>
+            <p>Manage your profile, orders, and saved fragrances.</p>
+        </div>
+
+        <div id="alertBanner" class="alert-banner"></div>
+        <div id="confirmOverlay" class="confirm-overlay hidden" role="presentation">
+            <section class="confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmMessage">
+                <p id="confirmMessage"></p>
+                <div class="confirm-actions">
+                    <button type="button" class="btn btn-outline" id="cancelConfirmBtn">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="acceptConfirmBtn">Confirm</button>
+                </div>
+            </section>
+        </div>
+
+        <div class="guest-box" id="guestBox">
+            <h3>You're Not Signed In</h3>
+            <p>Please sign in or create an account to view your profile, orders, and saved fragrances.</p>
+            <div class="guest-actions">
+                <a href="../sign in/signin.html" class="btn">Sign In</a>
+                <a href="../sign up/signup.html" class="btn btn-outline">Sign Up</a>
+            </div>
+        </div>
+
+        <div class="account-container" id="accountContainer">
+            <!-- Sidebar -->
+            <aside class="account-sidebar">
+                <div class="user-card">
+                    <div class="user-avatar">MW</div>
+                    <h3>Mohammed Waleed</h3>
+                    <p>mohammedw@gmail.com</p>
+                </div>
+
+                <ul class="account-menu">
+                    <li><button class="menu-btn active" data-tab="profile">Profile Details</button></li>
+                    <li><button class="menu-btn" data-tab="orders">My Orders</button></li>
+                    <li><button class="menu-btn" data-tab="wishlist">Wishlist</button></li>
+                    <li><button class="menu-btn" data-tab="addresses">Addresses</button></li>
+                    <li><button class="menu-btn logout-btn" id="logoutBtn">Log Out</button></li>
+                </ul>
+            </aside>
+
+            <!-- Main Content -->
+            <section class="account-content">
+
+                <!-- Profile Tab -->
+                <div class="tab-panel active" id="profile">
+                    <h3>Profile Details</h3>
+                    <form class="account-form" id="profileForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" value="Mohammed" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" value="Waleed" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" value="moahmmedw@gmail.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="tel" value="+20 100 123 4567">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn">Save Changes</button>
+                    </form>
+                    <div class="delete-account-box">
+                        <h4>Delete Account</h4>
+                        <p>This permanently deletes your account from the API.</p>
+                        <button type="button" class="btn btn-danger" id="deleteAccountBtn">Delete My Account</button>
+                    </div>
+                </div>
+
+                <!-- Orders Tab -->
+                <div class="tab-panel" id="orders">
+                    <h3>My Orders</h3>
+                    <div class="orders-list">
+                        <p class="empty-state">You don't have any orders yet.</p>
+                    </div>
+                </div>
+
+                <!-- Wishlist Tab -->
+                <div class="tab-panel" id="wishlist">
+                    <h3>Saved Fragrances</h3>
+                    <p class="section-help">Save fragrances from the shop and manage them here.</p>
+                    <div class="wishlist-grid" id="wishlistList"></div>
+                </div>
+
+                <!-- Addresses Tab -->
+                <div class="tab-panel" id="addresses">
+                    <h3>Saved Addresses</h3>
+                    <p class="section-help">Add and manage your delivery addresses.</p>
+                    <div class="address-list" id="addressList"></div>
+                    <button type="button" class="btn" id="addAddressBtn">Add New Address</button>
+
+                    <form class="account-form hidden address-editor" id="addressForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="addressLabel">Address Label</label>
+                                <input type="text" id="addressLabel" value="Home" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="addressPhone">Phone Number</label>
+                                <input type="tel" id="addressPhone" name="address-tel" value="" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="addressStreet">Street, City & Governorate</label>
+                                <input type="text" id="addressStreet" value="" required>
+                            </div>
+                        </div>
+
+                        <div class="address-actions">
+                            <button type="submit" class="btn">Save Address</button>
+                            <button type="button" class="btn btn-outline" id="cancelAddressBtn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 SENSORA. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../api.js"></script>
+    <script src="account.js"></script>
+
+</body>
+</html>
