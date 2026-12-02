@@ -2,20 +2,27 @@
 <html>
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SENSORA Perfumes</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header>
-     <h1 class="logo">SENSORA</h1>
+        <h1 class="logo">SENSORA</h1>
 
         <nav>
-            <a href="#">Home</a>
+            <a href="#" class="active">Home</a>
             <a href="#shop">Shop</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
-        </nav>    
+            <a href="account/account.html">My Account</a>
+        </nav>
+        
+        <div class="auth-btns">
+            <button class="signin-btn">Sign In</button>
+            <button class="signup-btn">Sign Up</button>
+        </div>
     </header>
 
     <!-- Landing Section -->
@@ -51,6 +58,7 @@
             <p>Fresh and woody fragrance for men<br>100ml</p>
             <br>
             <B>11300 EGP</B>
+            <button type="button" class="wishlist-add" data-product="Dior Sauvage" data-description="Fresh and woody fragrance for men • 100ml" data-price="11,300 EGP" data-image="https://images.pexels.com/photos/12562773/pexels-photo-12562773.jpeg">Add to Wishlist</button>
         </div>
 
         <div class="product">
@@ -59,6 +67,7 @@
             <p>Elegant floral fragrance for women<br>100ml</p>
             <br>
             <B>8000 EGP</B>
+            <button type="button" class="wishlist-add" data-product="Dior J'adore" data-description="Elegant floral fragrance for women • 100ml" data-price="8,000 EGP" data-image="https://images.pexels.com/photos/17945898/pexels-photo-17945898.jpeg">Add to Wishlist</button>
         </div>
     
     </div>
@@ -74,6 +83,7 @@
             <p>Bold woody and spicy fragrance for men<br>100ml</p>
             <br>
             <B>7500 EGP</B>
+            <button type="button" class="wishlist-add" data-product="793 Karats Fire in the Dark" data-description="Bold woody and spicy fragrance for men • 100ml" data-price="7,500 EGP" data-image="https://images.pexels.com/photos/15096784/pexels-photo-15096784.jpeg">Add to Wishlist</button>
             
             
 
@@ -87,6 +97,7 @@
             <p>Romantic and sweet floral fragrance for women<br>100ml</p>
             <br>
             <B>7000 EGP</B>
+            <button type="button" class="wishlist-add" data-product="Dior Miss Dior" data-description="Romantic and sweet floral fragrance for women • 100ml" data-price="7,000 EGP" data-image="https://images.pexels.com/photos/32630385/pexels-photo-32630385.jpeg">Add to Wishlist</button>
 
         </div>
             
@@ -103,14 +114,16 @@
         <h3>A Scent That Speaks Without Words</h3>
         <p>
             More than a fragrance, it is a reflection of you.
-             Discover scents that leave a lasting impression.
+            Discover scents that leave a lasting impression.
         </p>
     </section>
 
     <!-- Footer -->
     <footer id="contact">
-        <p>© 2026 Essence. All Rights Reserved.</p>
+        <p>© 2026 SENSORA. All Rights Reserved.</p>
     </footer>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
