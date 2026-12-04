@@ -36,6 +36,62 @@ if (adminNavLink) {
     adminNavLink.hidden = !isAdmin;
 }
 
+function readCartItems() {
+    try {
+        var items = JSON.parse(localStorage.getItem("cart") || "[]");
+        return Array.isArray(items) ? items : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function updateCartCount() {
+    var cartCount = document.getElementById("cartCount");
+    if (!cartCount) return;
+    var items = readCartItems();
+    var totalQuantity = 0;
+    for (var i = 0; i < items.length; i++) {
+        totalQuantity += Number(items[i].quantity) || 1;
+    }
+    cartCount.innerText = totalQuantity;
+}
+
+function addProductToCart(product) {
+    var items = readCartItems();
+    var existing = null;
+    for (var i = 0; i < items.length; i++) {
+        if (items[i].name === product.name) {
+            existing = items[i];
+            break;
+        }
+    }
+    if (existing) {
+        existing.quantity = (Number(existing.quantity) || 1) + 1;
+    } else {
+        items.push({ name: product.name, price: product.price, image: product.image, quantity: 1 });
+    }
+    localStorage.setItem("cart", JSON.stringify(items));
+    updateCartCount();
+}
+
+function bindCartButtons() {
+    var buttons = document.querySelectorAll(".cart-add");
+    for (var i = 0; i < buttons.length; i++) {
+        buttons[i].onclick = function () {
+            addProductToCart({
+                name: this.getAttribute("data-product"),
+                price: Number(this.getAttribute("data-price")),
+                image: this.getAttribute("data-image")
+            });
+            this.innerText = "Added to Cart";
+            var button = this;
+            setTimeout(function () {
+                button.innerText = "Add to Cart";
+            }, 1200);
+        };
+    }
+}
+
 // 4. Save shop products to the signed-in user's wishlist
 function bindWishlistButtons() {
     var wishlistButtons = document.querySelectorAll(".wishlist-add");
@@ -80,7 +136,10 @@ function bindWishlistButtons() {
     }
 }
 
+
 bindWishlistButtons();
+bindCartButtons();
+updateCartCount();
 
 // 5. Load products from MockAPI
 function buildProductCard(product) {
@@ -93,7 +152,12 @@ function buildProductCard(product) {
     html += "<p>" + product.description + "<br>" + product.size + "</p>";
     html += "<br>";
     html += "<b>" + priceText + "</b>";
+    var detailsUrl = product.id
+        ? "product/product.html?id=" + encodeURIComponent(product.id)
+        : "product/product.html?name=" + encodeURIComponent(product.name);
     html += '<button type="button" class="wishlist-add" data-product="' + product.name + '" data-description="' + fullDesc + '" data-price="' + priceText + '" data-image="' + product.image + '">Add to Wishlist</button>';
+    html += '<a class="product-details-link" href="' + detailsUrl + '">View Details</a>';
+    html += '<button type="button" class="cart-add" data-product="' + product.name + '" data-price="' + product.price + '" data-image="' + product.image + '">Add to Cart</button>';
     html += "</div>";
     return html;
 }
@@ -124,9 +188,11 @@ async function loadShopProducts() {
         bestSellersBox.innerHTML = bestHtml;
         otherProductsBox.innerHTML = otherHtml;
         bindWishlistButtons();
+        bindCartButtons();
     } catch (error) {
         // Keep static HTML products if API is unreachable
     }
 }
+
 
 loadShopProducts();

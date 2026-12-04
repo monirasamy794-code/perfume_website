@@ -288,6 +288,29 @@ body {
     margin-top: 3px;
 }
 
+.order-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.order-item-preview {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #5c4a3c;
+    font-size: 14px;
+}
+
+.order-item-preview img {
+    width: 54px;
+    height: 54px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #f5f0ea;
+}
+
 .status {
     padding: 5px 12px;
     border-radius: 20px;
@@ -305,12 +328,25 @@ body {
     color: #e65100;
 }
 
+.status.cancelled {
+    background-color: #ffebee;
+    color: #b71c1c;
+}
+
 .order-body {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding-top: 10px;
     border-top: 1px solid #faf6f0;
+    gap: 12px;
+}
+
+@media (max-width: 520px) {
+    .order-body {
+        gap: 10px;
+        align-items: flex-start;
+    }
 }
 
 .wishlist-grid {

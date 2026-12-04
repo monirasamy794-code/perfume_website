@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - SENSORA Perfumes</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+    <header>
+        <h1 class="logo">SENSORA</h1>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../index.html#shop">Shop</a>
+            <a href="../index.html#about">About</a>
+            <a href="../index.html#contact">Contact</a>
+            <a href="../account/account.html">My Account</a>
+        </nav>
+        <div class="header-actions">
+            <a href="cart.html" class="cart-link active" aria-label="Shopping cart">
+                <span class="cart-icon" aria-hidden="true">&#128722;</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="cart-page">
+        <h2>Shopping Cart</h2>
+        <div class="cart-layout">
+            <section id="cartItems" class="cart-items" aria-label="Cart items"></section>
+            <aside class="cart-summary">
+                <h3>Order Summary</h3>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="cartSubtotal">0 EGP</strong>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <strong id="cartTotal">0 EGP</strong>
+                </div>
+                <a href="../index.html#shop" class="btn continue-shopping">Continue Shopping</a>
+                <button type="button" class="btn place-order-btn" id="placeOrderBtn">Place Order</button>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 SENSORA. All Rights Reserved.</p>
+    </footer>
+
+    <script src="cart.js"></script>
+</body>
+</html>

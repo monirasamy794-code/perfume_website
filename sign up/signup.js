@@ -12,6 +12,8 @@ signupForm.onsubmit = async function (event) {
     var firstName = document.getElementById("signupFirstName").value.trim();
     var lastName = document.getElementById("signupLastName").value.trim();
     var email = document.getElementById("signupEmail").value.trim();
+    var phone = document.getElementById("signupPhone").value.trim();
+    var address = document.getElementById("signupAddress").value.trim();
     var password = document.getElementById("signupPassword").value;
 
     signupError.style.display = "none";
@@ -23,8 +25,8 @@ signupForm.onsubmit = async function (event) {
             "first-name": firstName,
             "last-name": lastName,
             email: email,
-            phone: "",
-            address: "",
+            phone: phone,
+            address: address,
             password: password
         });
         localStorage.setItem("userId", user.id);

@@ -4,6 +4,7 @@ var alertBanner = document.getElementById("alertBanner");
 var accountEmail = localStorage.getItem("userEmail") || "guest";
 var addressKey = "userAddresses_" + accountEmail;
 var wishlistKey = "userWishlist_" + accountEmail;
+var ordersKey = "userOrders_" + accountEmail;
 var currentApiUser = null;
 
 // Redirect home if page is refreshed
@@ -26,6 +27,55 @@ function readList(key) {
         return [];
     }
 }
+
+function renderOrders() {
+    var ordersList = document.getElementById("ordersList");
+    var orders = readList(ordersKey);
+    if (orders.length === 0) {
+        ordersList.innerHTML = '<p class="empty-state">You don\'t have any orders yet.</p>';
+        return;
+    }
+
+    var html = "";
+    for (var i = 0; i < orders.length; i++) {
+        var order = orders[i];
+        var statusText = order.status || "Processing";
+        var statusClass = statusText.toLowerCase() === "cancelled" ? "cancelled" : "processing";
+        var orderDate = new Date(order.date);
+        var dateText = isNaN(orderDate.getTime()) ? "Date unavailable" : orderDate.toLocaleString();
+        var quantity = 0;
+        var itemsHtml = "";
+        for (var j = 0; j < order.items.length; j++) {
+            var item = order.items[j];
+            var itemQuantity = Number(item.quantity) || 1;
+            quantity += itemQuantity;
+            itemsHtml += '<div class="order-item-preview"><img src="' + (item.image || "") + '" alt="' + (item.name || "Perfume") + '"><span>' + (item.name || "Perfume") + ' × ' + itemQuantity + '</span></div>';
+        }
+        html += '<article class="order-card"><div class="order-top"><div><strong>Order #' + order.id + '</strong><p class="order-date">' + dateText + '</p></div><span class="status ' + statusClass + '">' + statusText + '</span></div>';
+        html += '<div class="order-items">' + itemsHtml + '</div>';
+        html += '<div class="order-body"><span>' + quantity + ' item(s)</span><strong>' + (Number(order.total) || 0).toLocaleString("en-US") + ' EGP</strong>';
+        if (statusText.toLowerCase() === "processing") {
+            html += '<button type="button" class="btn btn-sm btn-danger cancel-order-btn" data-order-id="' + order.id + '">Cancel Order</button>';
+        }
+        html += '</div></article>';
+    }
+    ordersList.innerHTML = html;
+}
+
+document.getElementById("ordersList").onclick = function (event) {
+    var button = event.target.closest(".cancel-order-btn");
+    if (!button) return;
+
+    var orders = readList(ordersKey);
+    for (var i = 0; i < orders.length; i++) {
+        if (String(orders[i].id) === button.getAttribute("data-order-id") && orders[i].status === "Processing") {
+            orders[i].status = "Cancelled";
+            localStorage.setItem(ordersKey, JSON.stringify(orders));
+            renderOrders();
+            break;
+        }
+    }
+};
 
 function showAlert(message) {
     alertBanner.innerText = message;
@@ -92,6 +142,7 @@ async function loadCurrentUser() {
         accountEmail = currentApiUser.email || accountEmail;
         addressKey = "userAddresses_" + accountEmail;
         wishlistKey = "userWishlist_" + accountEmail;
+        ordersKey = "userOrders_" + accountEmail;
 
         var first = currentApiUser["first-name"] || "";
         var last = currentApiUser["last-name"] || "";
@@ -130,6 +181,7 @@ async function loadCurrentUser() {
 
         localStorage.setItem(addressKey, JSON.stringify(addresses));
         renderAddresses();
+        renderOrders();
     } catch (error) {
         showAlert(error.message || "Could not load your account from the API.");
     }
@@ -191,7 +243,7 @@ document.getElementById("profileForm").onsubmit = async function (event) {
     }
 
     if (email !== accountEmail) {
-        var prefixes = ["userAddresses_", "userWishlist_"];
+        var prefixes = ["userAddresses_", "userWishlist_", "userOrders_"];
         for (var p = 0; p < prefixes.length; p++) {
             var oldKey = prefixes[p] + accountEmail;
             var newKey = prefixes[p] + email;
@@ -204,6 +256,7 @@ document.getElementById("profileForm").onsubmit = async function (event) {
         accountEmail = email;
         addressKey = "userAddresses_" + email;
         wishlistKey = "userWishlist_" + email;
+        ordersKey = "userOrders_" + email;
     }
 
     localStorage.setItem("userFirstName", first);
@@ -211,6 +264,7 @@ document.getElementById("profileForm").onsubmit = async function (event) {
     localStorage.setItem("userEmail", email);
     localStorage.setItem("userPhone", phone);
     updateSidebarUser(first, last, email);
+    renderOrders();
     showAlert("Profile changes saved!");
 };
 
@@ -432,6 +486,7 @@ wishlistList.onclick = function (event) {
 };
 
 renderWishlist();
+renderOrders();
 
 // 6. Log Out
 document.getElementById("logoutBtn").onclick = function () {
