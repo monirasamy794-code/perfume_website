@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - SENSORA Perfumes</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="product.css">
+</head>
+<body>
+
+    <header>
+        <h1 class="logo">SENSORA</h1>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../index.html#shop" class="active">Shop</a>
+            <a href="../index.html#about">About</a>
+            <a href="../index.html#contact">Contact</a>
+            <a href="../account/account.html">My Account</a>
+        </nav>
+    </header>
+
+    <main class="product-page">
+        <div id="alertBanner" class="alert-banner"></div>
+
+        <div class="product-details-card" id="productCard">
+            <div class="product-image-box">
+                <img id="productImage" src="" alt="Perfume Image">
+            </div>
+
+            <div class="product-info-box">
+                <span class="product-badge" id="productCategory"></span>
+                <h2 id="productName">Loading...</h2>
+                <p class="product-size" id="productSize"></p>
+                <p class="product-description" id="productDescription"></p>
+                <p class="product-price" id="productPrice"></p>
+
+                <button type="button" class="btn add-cart-btn" id="addToCartBtn">
+                    Add to Cart
+                </button>
+
+                <a href="../index.html#shop" class="back-link">← Back to Shop</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 SENSORA. All Rights Reserved.</p>
+    </footer>
+
+    <script src="product.js"></script>
+
+</body>
+</html>
